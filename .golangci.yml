@@ -13,10 +13,12 @@ linters:
     - asciicheck
     - bidichk
     - bodyclose
+    - canonicalheader
     - containedctx
     - contextcheck
     - copyloopvar
     - cyclop
+    - decorder
     - depguard
     - dogsled
     - dupl
@@ -33,19 +35,67 @@ linters:
     - gocheckcompilerdirectives
     - gochecknoglobals
     - gochecknoinits
+    - gochecksumtype
+    - gocognit
+    - goconst
     - gocritic
+    - gocyclo
     - godoclint
     - godot
+    - gomoddirectives
+    - goprintffuncname
     - gosec
+    - gosmopolitan
+    - grouper
+    - iface
+    - nakedret
+    - importas
+    - inamedparam
+    - ineffassign
+    - interfacebloat
+    - intrange
+    - iotamixing
+    - loggercheck
+    - makezero
+    - mirror
     - misspell
+    - modernize
+    - musttag
+    - nestif
+    - nilerr
+    - nilnesserr
+    - nilnil
+    - noctx
     - nolintlint
     - nonamedreturns
+    - nosprintfhostport
+    - perfsprint
+    - predeclared
+    - promlinter
+    - reassign
+    - recvcheck
     - revive
     - sloglint
+    - spancheck
+    - tagalign
+    - testableexamples
+    - thelper
+    - unconvert
     - unparam
+    - unused
     - usestdlibvars
+    - usetesting
+    - wastedassign
+    - whitespace
+    - wrapcheck
 
   settings:
+    errcheck:
+      exclude-functions:
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
+
     govet:
       enable-all: true
       disable:
@@ -54,6 +104,7 @@ linters:
     staticcheck:
       checks:
         - all
+        - -ST1000 # at least one file in a package should have a package comment
 
     # Custom
     depguard:
@@ -73,6 +124,9 @@ linters:
             - pkg: github.com/stretchr/testify
               desc: Use standard library or 'github.com/google/go-cmp/cmp'
 
+    errorlint:
+      errorf: false
+
     exhaustive:
       default-signifies-exhaustive: true
 
@@ -80,6 +134,9 @@ linters:
       enabled-checks:
         - emptyStringTest
         - preferStringWriter
+
+    gocyclo:
+      min-complexity: 10
 
     godoclint:
       enable:
@@ -91,13 +148,36 @@ linters:
       scope: toplevel
       capital: true
 
+    gosec:
+      excludes:
+        - G104 # Handled by errcheck
+
+    iface:
+      enable:
+        - identical
+        - unused
+        - opaque
+        - unusedmethod
+
+    nakedret:
+      max-func-lines: 0
+
     nolintlint:
       require-specific: true
 
     revive:
+      enable-default-rules: true
       rules:
         - name: exported
           disabled: true
+
+        - name: package-comments
+          disabled: true
+
+    wrapcheck:
+      extra-ignore-sigs:
+        - encoding/json/v2.
+        - (*encoding/json/jsontext.Decoder).
 
   exclusions:
     generated: disable
@@ -106,6 +186,7 @@ linters:
       - path: _test\.go
         linters:
           - dupl
+          - goconst
 
       - path: doc.go
         linters:
@@ -117,7 +198,13 @@ formatters:
     - gofmt
     - gofumpt
     - goimports
+    - golines
 
   settings:
     gofumpt:
-      extra-rules: true
+      extra:
+        group-params: true
+        clothe-returns: true
+        balance-calls: true
+    golines:
+      max-len: 120

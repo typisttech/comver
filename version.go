@@ -48,7 +48,7 @@ type Version struct {
 //
 // [composer versioning]: https://github.com/composer/semver/
 // [version_test.go]: https://github.com/typisttech/comver/blob/main/version_test.go
-func Parse(v string) (Version, error) { //nolint:cyclop,funlen
+func Parse(v string) (Version, error) { //nolint:cyclop,funlen,gocyclo
 	original := v
 
 	// normalize to lowercase for easier pattern matching
@@ -107,7 +107,7 @@ func Parse(v string) (Version, error) { //nolint:cyclop,funlen
 	}
 
 	var err error
-	if cv.major, err = strconv.ParseUint(match[1], 10, 64); err != nil { //nolint:noinlineerr
+	if cv.major, err = strconv.ParseUint(match[1], 10, 64); err != nil {
 		return Version{}, &ParseError{original, err}
 	}
 	// CalVer (as MAJOR) must be in YYYYMMDDhhmm or YYYYMMDD formats
@@ -115,11 +115,11 @@ func Parse(v string) (Version, error) { //nolint:cyclop,funlen
 		return Version{}, &ParseError{original, errInvalidVersionString}
 	}
 
-	if cv.minor, err = strconv.ParseUint(match[2], 10, 64); match[2] != "" && err != nil { //nolint:noinlineerr
+	if cv.minor, err = strconv.ParseUint(match[2], 10, 64); match[2] != "" && err != nil {
 		return Version{}, &ParseError{original, err}
 	}
 
-	if cv.patch, err = strconv.ParseUint(match[3], 10, 64); match[3] != "" && err != nil { //nolint:noinlineerr
+	if cv.patch, err = strconv.ParseUint(match[3], 10, 64); match[3] != "" && err != nil {
 		return Version{}, &ParseError{original, err}
 	}
 
@@ -127,11 +127,11 @@ func Parse(v string) (Version, error) { //nolint:cyclop,funlen
 		return Version{}, &ParseError{original, errDateVersionWithFourBits}
 	}
 
-	if cv.tweak, err = strconv.ParseUint(match[4], 10, 64); match[4] != "" && err != nil { //nolint:noinlineerr
+	if cv.tweak, err = strconv.ParseUint(match[4], 10, 64); match[4] != "" && err != nil {
 		return Version{}, &ParseError{original, err}
 	}
 
-	if cv.modifier, err = newModifier(match[5]); err != nil { //nolint:noinlineerr
+	if cv.modifier, err = newModifier(match[5]); err != nil {
 		return Version{}, &ParseError{original, err}
 	}
 
@@ -208,7 +208,7 @@ func (v Version) Original() string {
 // The result is 0 when v == w, -1 when v < w, or +1 when v > w.
 //
 // [semantic version precedence]: https://semver.org/#spec-item-11
-func (v Version) Compare(w Version) int { //nolint:cyclop,funlen
+func (v Version) Compare(w Version) int { //nolint:cyclop,funlen,gocyclo
 	switch {
 	case v.String() == w.String():
 		return 0
@@ -268,7 +268,6 @@ func (v Version) Compare(w Version) int { //nolint:cyclop,funlen
 			return -1
 		}
 
-		//nolint:godox
 		// TODO: Find out whether composer/semver supports this
 		//
 		// identifiers with letters or hyphens are compared lexically in ASCII sort order
@@ -280,7 +279,6 @@ func (v Version) Compare(w Version) int { //nolint:cyclop,funlen
 			return -1
 		}
 
-		//nolint:godox
 		// TODO: Find out whether composer/semver supports this
 		//
 		// numeric identifiers always have floor precedence than non-numeric identifiers
