@@ -43,7 +43,7 @@ func NewGreaterThanOrEqualTo(v Version) Endless {
 }
 
 func NewMatchAll() Endless {
-	return Endless{ //nolint:exhaustruct
+	return Endless{
 		version: nil,
 	}
 }

@@ -11,7 +11,7 @@ const (
 // And returns a [CeilingFloorConstrainter] instance representing the logical
 // AND of the given [Endless] instances; or return an error if the given
 // [Endless] instances could never be satisfied at the same time.
-func And(es ...Endless) (CeilingFloorConstrainter, error) { //nolint:cyclop,ireturn
+func And(es ...Endless) (CeilingFloorConstrainter, error) { //nolint:cyclop,gocyclo
 	var nilC CeilingFloorConstrainter
 
 	if len(es) == 0 {
@@ -66,7 +66,7 @@ func And(es ...Endless) (CeilingFloorConstrainter, error) { //nolint:cyclop,iret
 }
 
 // MustAnd is like [And] but panics if an error occurs.
-func MustAnd(es ...Endless) CeilingFloorConstrainter { //nolint:ireturn
+func MustAnd(es ...Endless) CeilingFloorConstrainter {
 	c, err := And(es...)
 	if err != nil {
 		panic(err)

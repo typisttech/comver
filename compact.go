@@ -9,7 +9,7 @@ import (
 //
 // The returned [Constrainter] may or may be not be an [Or] instance.
 // When it is, Compact tries to return the shortest [Or] possible.
-func Compact(o Or) Constrainter { //nolint:cyclop,ireturn
+func Compact(o Or) Constrainter { //nolint:cyclop,gocyclo
 	if len(o) == 0 {
 		return Or{}
 	}
@@ -190,7 +190,7 @@ func compare(a, b CeilingFloorConstrainter) int {
 	return a.ceiling().compare(b.ceiling())
 }
 
-func compactTwo(a, b CeilingFloorConstrainter) (CeilingFloorConstrainter, bool) { //nolint:ireturn
+func compactTwo(a, b CeilingFloorConstrainter) (CeilingFloorConstrainter, bool) {
 	cmp := compare(a, b)
 	if cmp == 0 {
 		return a, true
@@ -215,7 +215,7 @@ func compactTwo(a, b CeilingFloorConstrainter) (CeilingFloorConstrainter, bool) 
 }
 
 func compactMultiple(o []CeilingFloorConstrainter) Or {
-	r := make(Or, 0, len(o)+2) //nolint:mnd
+	r := make(Or, 0, len(o)+2)
 
 	if len(o) != 0 {
 		p := o[0]
