@@ -18,10 +18,10 @@ permissions:
 
 jobs:
   actions:
-    uses: typisttech/.github/.github/workflows/lint-actions.yml@f5f58e1acfcb05820612eb7edc25ed0eeabc625d # v6.2.0
+    uses: typisttech/.github/.github/workflows/lint-actions.yml@5e9595069a8ee54c34da295f88d025ffe2c253da # v10.0.2
 
   go:
-    uses: typisttech/.github/.github/workflows/lint-go.yml@f5f58e1acfcb05820612eb7edc25ed0eeabc625d # v6.2.0
+    uses: typisttech/.github/.github/workflows/lint-go.yml@5e9595069a8ee54c34da295f88d025ffe2c253da # v10.0.2
     with:
       golangci-lint: true
       golangci-lint-version-file: .tool-versions
