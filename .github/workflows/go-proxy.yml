@@ -6,4 +6,4 @@ permissions: {}
 
 jobs:
   go:
-    uses: typisttech/.github/.github/workflows/go-proxy.yml@f5f58e1acfcb05820612eb7edc25ed0eeabc625d # v6.2.0
+    uses: typisttech/.github/.github/workflows/go-proxy.yml@24065089caa8cf72fa1713bb9fea93c16d138e0b # v10.3.0
